@@ -1,0 +1,446 @@
+/* ============================================
+   RESET
+   Quita márgenes y paddings por defecto
+============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+  background: #f5f5f5;
+}
+
+/* Todas las imágenes son responsive por defecto */
+img {
+  max-width: 100%;  /* nunca se salen del contenedor */
+  height: auto;
+  display: block;
+}
+
+
+/* ============================================
+   SECCIONES
+   Cada sección tiene padding generoso
+   y un color de fondo diferente para distinguirlas
+============================================ */
+section {
+  padding: 40px 60px;
+}
+
+.seccion-hero  { background-color: #ffffff; }
+.seccion-lista { background-color: #f0f0f0; }
+.seccion-video { background-color: #ffffff; }
+.seccion-tabs  { background-color: #f0f0f0; }
+
+
+/* ============================================
+   SECCIÓN 1 — HERO IMAGEN + BOTÓN + GRID CARDS
+============================================ */
+
+/* Imagen hero: ocupa todo el ancho de la sección */
+.hero-img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;   /* recorta sin distorsionar */
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+/* Botón centrado: text-align:center en el padre */
+.btn-wrap {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background-color: #222;
+  color: white;
+  border: none;
+  padding: 12px 36px;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  background-color: #444;
+}
+
+/* Grid 2 columnas de cards
+   flex-wrap:wrap hace que la 3ra card baje a la 2da fila */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Cada card: 50% menos la mitad del gap (8px) = 2 por fila */
+.card {
+  width: calc(50% - 8px);
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;      /* la img no se sale del borde redondeado */
+  border: 1px solid #ddd;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 12px 14px 4px;
+  font-size: 0.95rem;
+}
+
+.card p {
+  padding: 0 14px 14px;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* Card que ocupa todo el ancho */
+.card-ancha {
+  width: 100%;
+}
+
+.card-ancha img {
+  height: 260px;
+}
+
+
+/* ============================================
+   SECCIÓN 2 — NAVBAR + TOGGLE + LISTA + VIDEO
+============================================ */
+
+/* Navbar con dropdown y search en fila */
+.navbar-lista {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.dropdown {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background: white;
+  cursor: pointer;
+}
+
+/* Searchbar: lupa + input en fila */
+.searchbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 6px 12px;
+  background: white;
+  flex: 1;               /* ocupa el resto del espacio */
+}
+
+.searchbar input {
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+/* TOGGLE SWITCH
+   Truco: checkbox escondido + span estilado
+   El :checked mueve el círculo y cambia el color */
+.toggle-wrap {
+  margin-bottom: 20px;
+}
+
+.toggle {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.toggle input {
+  opacity: 0;            /* esconde el checkbox real */
+  width: 0;
+  height: 0;
+}
+
+/* El carril del toggle */
+.toggle-slider {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc;
+  border-radius: 26px;
+  transition: 0.3s;
+}
+
+/* El círculo blanco */
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+/* Cuando está ON: color azul */
+.toggle input:checked + .toggle-slider {
+  background-color: #4a90e2;
+}
+
+/* Cuando está ON: círculo se va a la derecha */
+.toggle input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* Lista de cards: 2 columnas con img pequeña + texto */
+.cards-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Cada item: 50% menos la mitad del gap */
+.card-lista-item {
+  width: calc(50% - 5px);
+  display: flex;         /* imagen | texto en fila */
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.card-lista-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;        /* la imagen no se encoge */
+}
+
+.card-lista-item h4 {
+  font-size: 0.85rem;
+  margin-bottom: 2px;
+}
+
+.card-lista-item p {
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* Video con ▶ centrado usando flexbox */
+.video-box {
+  background-color: #c0c0c0;
+  height: 220px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;     /* centra verticalmente */
+  justify-content: center; /* centra horizontalmente */
+  margin-bottom: 20px;
+}
+
+.play {
+  font-size: 3rem;
+  color: #333;
+}
+
+
+/* ============================================
+   SECCIÓN 3 — VIDEO HERO + AVATARES + IMÁGENES
+============================================ */
+
+/* Video hero grande */
+.video-hero {
+  background-color: #c0c0c0;
+  height: 360px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.play-grande {
+  font-size: 5rem;
+  color: #222;
+}
+
+/* 3 avatares circulares en fila centrada */
+.avatares {
+  display: flex;
+  justify-content: center; /* centra los 3 en el eje X */
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* border-radius:50% = círculo perfecto */
+.avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ddd;
+}
+
+/* 2 imágenes apiladas: flex-direction:column las pone una debajo de otra */
+.imagenes-apiladas {
+  display: flex;
+  flex-direction: column; /* columna = una debajo de otra */
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.imagenes-apiladas img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+
+/* ============================================
+   SECCIÓN 4 — TABS + SEARCH + GRID
+============================================ */
+
+/* Barra de tabs + search:
+   tabs a la izquierda, search a la derecha */
+.tabs-barra {
+  display: flex;
+  justify-content: space-between; /* empuja search al extremo der */
+  align-items: flex-end;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 0;
+}
+
+.tabs {
+  display: flex;
+}
+
+/* Cada tab: botón sin estilo base */
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent; /* borde invisible */
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #888;
+  margin-bottom: -2px;   /* se superpone al borde del padre */
+}
+
+/* Tab activo: línea azul + texto azul */
+.tab.activo {
+  color: #4a90e2;
+  border-bottom: 3px solid #4a90e2;
+  font-weight: bold;
+}
+
+.tab:hover {
+  color: #555;
+}
+
+/* Search del lado derecho (mismo estilo que el de sección 2) */
+.tabs-barra .searchbar {
+  width: 200px;
+  flex: none;
+  margin-bottom: 6px;
+}
+
+
+/* ============================================
+   FOOTER
+============================================ */
+.footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+}
+
+
+/* ============================================
+   RESPONSIVE — MEDIA QUERIES
+   Adaptación para tablet y móvil
+============================================ */
+
+/* TABLET: 768px */
+@media (max-width: 768px) {
+
+  section {
+    padding: 24px 20px;
+  }
+
+  /* Cards pasan a 1 columna */
+  .card {
+    width: 100%;
+  }
+
+  /* Items de lista pasan a 1 columna */
+  .card-lista-item {
+    width: 100%;
+  }
+
+  /* Hero más bajo */
+  .hero-img {
+    height: 250px;
+  }
+
+  .video-hero {
+    height: 220px;
+  }
+}
+
+/* MÓVIL: 480px */
+@media (max-width: 480px) {
+
+  /* Navbar se apila en columna */
+  .navbar-lista {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Tabs + search se apilan */
+  .tabs-barra {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tabs-barra .searchbar {
+    width: 100%;
+  }
+
+  /* Avatares más juntos */
+  .avatares {
+    gap: 14px;
+  }
+
+  .avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .play-grande {
+    font-size: 3.5rem;
+  }
+}

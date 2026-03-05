@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- SIN ESTO EL RESPONSIVE NO FUNCIONA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Página</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+
+  <!-- ==========================================
+       SECCIÓN 1: HERO IMAGEN GRANDE
+       Imagen que ocupa todo el ancho,
+       botón centrado debajo,
+       luego grid 2x2 de cards
+  =========================================== -->
+  <section class="seccion-hero">
+
+    <!-- Imagen grande que ocupa todo el ancho -->
+    <img
+      src="https://picsum.photos/1200/400?random=10"
+      alt="imagen principal"
+      class="hero-img">
+
+    <!-- Botón centrado → en CSS: text-align:center en el padre -->
+    <div class="btn-wrap">
+      <button class="btn">Button</button>
+    </div>
+
+    <!-- Grid de 4 cards en 2 columnas
+         En CSS: display:flex + flex-wrap:wrap -->
+    <div class="cards-grid">
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=1" alt="card 1">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=2" alt="card 2">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=3" alt="card 3">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=4" alt="card 4">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       SECCIÓN 2: NAVBAR + TOGGLE + LISTA CARDS + VIDEO
+       Barra con dropdown y search,
+       toggle switch,
+       lista de cards en 2 columnas,
+       video en el medio,
+       más cards abajo
+  =========================================== -->
+  <section class="seccion-lista">
+
+    <!-- Navbar: dropdown a la izq, search a la der -->
+    <div class="navbar-lista">
+      <select class="dropdown">
+        <option>Opción 1</option>
+        <option>Opción 2</option>
+      </select>
+      <div class="searchbar">
+        <span>🔍</span>
+        <input type="text" placeholder="Search">
+      </div>
+    </div>
+
+    <!-- Toggle switch: checkbox estilado -->
+    <div class="toggle-wrap">
+      <label class="toggle">
+        <input type="checkbox" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <!-- Lista de cards: imagen pequeña + título + texto
+         2 columnas con flexbox -->
+    <div class="cards-lista">
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=11" alt="item 1">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=12" alt="item 2">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=13" alt="item 3">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=14" alt="item 4">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=15" alt="item 5">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=16" alt="item 6">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+    </div>
+
+    <!-- Video centrado con ícono de play
+         En CSS: display:flex + align/justify center -->
+    <div class="video-box">
+      <span class="play">▶</span>
+    </div>
+
+    <!-- Más cards debajo del video -->
+    <div class="cards-lista">
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=17" alt="item 7">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=18" alt="item 8">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=19" alt="item 9">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=20" alt="item 10">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=21" alt="item 11">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=22" alt="item 12">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=23" alt="item 13">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+      <div class="card-lista-item">
+        <img src="https://picsum.photos/60/60?random=24" alt="item 14">
+        <div><h4>Card Title</h4><p>Secondary text</p></div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       SECCIÓN 3: VIDEO HERO + AVATARES + IMÁGENES
+       Video grande con play,
+       3 avatares circulares centrados,
+       botón centrado,
+       2 imágenes apiladas,
+       card al final
+  =========================================== -->
+  <section class="seccion-video">
+
+    <!-- Video hero grande -->
+    <div class="video-hero">
+      <span class="play-grande">▶</span>
+    </div>
+
+    <!-- 3 avatares circulares en fila centrada
+         border-radius:50% hace la imagen redonda -->
+    <div class="avatares">
+      <img src="https://picsum.photos/70/70?random=31" alt="usuario 1" class="avatar">
+      <img src="https://picsum.photos/70/70?random=32" alt="usuario 2" class="avatar">
+      <img src="https://picsum.photos/70/70?random=33" alt="usuario 3" class="avatar">
+    </div>
+
+    <!-- Botón centrado -->
+    <div class="btn-wrap">
+      <button class="btn">Button</button>
+    </div>
+
+    <!-- 2 imágenes apiladas una debajo de la otra
+         En CSS: display:flex + flex-direction:column -->
+    <div class="imagenes-apiladas">
+      <img src="https://picsum.photos/800/220?random=34" alt="imagen 1">
+      <img src="https://picsum.photos/800/220?random=35" alt="imagen 2">
+    </div>
+
+    <!-- Card ancha al final -->
+    <div class="card card-ancha">
+      <img src="https://picsum.photos/800/300?random=36" alt="card final">
+      <h3>Card Title</h3>
+      <p>Secondary text</p>
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       SECCIÓN 4: TABS + SEARCH + GRID CARDS
+       Barra con tabs de navegación y search,
+       grid 2 columnas con 6 cards (3 filas)
+  =========================================== -->
+  <section class="seccion-tabs">
+
+    <!-- Barra: tabs a la izq, search a la der
+         En CSS: display:flex + justify-content:space-between -->
+    <div class="tabs-barra">
+      <div class="tabs">
+        <!-- Tab activo tiene línea azul abajo -->
+        <button class="tab activo">Tab 1</button>
+        <button class="tab">Tab 2</button>
+        <button class="tab">Tab 3</button>
+      </div>
+      <div class="searchbar">
+        <span>🔍</span>
+        <input type="text" placeholder="Search">
+      </div>
+    </div>
+
+    <!-- Grid 2 columnas, 3 filas = 6 cards -->
+    <div class="cards-grid">
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=41" alt="card 1">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=42" alt="card 2">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=43" alt="card 3">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=44" alt="card 4">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=45" alt="card 5">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+      <div class="card">
+        <img src="https://picsum.photos/400/250?random=46" alt="card 6">
+        <h3>Card Title</h3>
+        <p>Secondary text</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       FOOTER
+  =========================================== -->
+  <footer class="footer">
+    <p>© 2025 Mi Página</p>
+  </footer>
+
+
+</body>
+</html>
