@@ -1,0 +1,416 @@
+/* ============================================
+   RESET
+   Quita el margen y padding que los navegadores
+   ponen por defecto en todos los elementos
+============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* el padding no agranda la caja */
+}
+
+/* Fuente general de la página */
+body {
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+
+
+/* ============================================
+   NAVBAR
+   Logo a la izquierda, links en el centro,
+   botón a la derecha → usamos flexbox
+============================================ */
+.navbar {
+  display: flex;               /* pone todo en fila */
+  align-items: center;         /* centra verticalmente */
+  justify-content: space-between; /* espacio entre logo/links/btn */
+  background-color: #f0f0f0;
+  padding: 15px 40px;
+  border-bottom: 2px solid #ccc;
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Los links de navegación */
+.nav-links {
+  display: flex;    /* links en fila */
+  gap: 30px;        /* espacio entre cada link */
+}
+
+.nav-links a {
+  text-decoration: none;  /* quita el subrayado */
+  color: #333;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+  color: #666; /* cambia de color al pasar el mouse */
+}
+
+/* Botón del navbar */
+.nav-btn {
+  padding: 8px 20px;
+  border: 2px solid #333;
+  background: transparent;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+/* ============================================
+   SEARCH BAR
+   Input de búsqueda que ocupa todo el ancho
+============================================ */
+.search-section {
+  padding: 20px 40px;
+  background-color: #e8e8e8;
+}
+
+.search-section input {
+  width: 100%;         /* ocupa todo el ancho disponible */
+  padding: 12px 20px;
+  font-size: 1rem;
+  border: 2px solid #999;
+  background: transparent;
+}
+
+
+/* ============================================
+   HERO / HEADLINE
+   Texto a la izquierda + 2 imágenes a la derecha
+   → flexbox divide la sección en 2 mitades
+============================================ */
+.hero {
+  display: flex;           /* pone las 2 partes en fila */
+  align-items: center;     /* centra verticalmente */
+  gap: 30px;
+  padding: 40px;
+  background-color: #e8e8e8;
+  border-bottom: 2px solid #ccc;
+}
+
+/* Lado izquierdo - ocupa más espacio */
+.hero-texto {
+  flex: 1;  /* ocupa el espacio disponible */
+}
+
+.hero-texto h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.hero-texto p {
+  color: #666;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* Lado derecho - 2 imágenes en fila */
+.hero-imagenes {
+  display: flex;  /* pone las 2 imágenes en fila */
+  gap: 15px;
+}
+
+.hero-imagenes img {
+  width: 200px;
+  height: 150px;
+  object-fit: cover;  /* la imagen no se distorsiona */
+  border: 2px solid #999;
+}
+
+
+/* ============================================
+   INFO BAR: HOURS + LOCATION
+   2 columnas divididas con flexbox
+   cada columna ocupa el 50% del ancho
+============================================ */
+.info-bar {
+  display: flex;          /* pone ambas columnas en fila */
+  border-bottom: 2px solid #ccc;
+}
+
+/* Columna izquierda - HOURS */
+.hours {
+  flex: 1;               /* ocupa la mitad */
+  padding: 30px 40px;
+  border-right: 2px solid #ccc; /* línea divisoria entre columnas */
+}
+
+.hours h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.hours p {
+  color: #555;
+  margin-bottom: 6px;
+}
+
+/* Columna derecha - LOCATION */
+.location {
+  flex: 1;               /* ocupa la mitad */
+  padding: 30px 40px;
+  display: flex;          /* para poner el pin al lado del texto */
+  align-items: center;
+  gap: 15px;
+}
+
+.pin-icon {
+  font-size: 2.5rem;
+}
+
+.location h3 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+
+/* ============================================
+   BOTÓN "VIEW MENU"
+   Sección centrada con un solo botón grande
+============================================ */
+.view-menu-section {
+  padding: 30px;
+  text-align: center;     /* centra el botón */
+  background-color: #e0e0e0;
+  border-bottom: 2px solid #ccc;
+}
+
+.view-menu-btn {
+  padding: 14px 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 2px solid #333;
+  background: transparent;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.view-menu-btn:hover {
+  background-color: #333;
+  color: white;
+}
+
+
+/* ============================================
+   MENU SECTION
+   Lista de items a la izquierda,
+   imagen grande a la derecha → flexbox
+============================================ */
+.menu-section {
+  display: flex;          /* 2 columnas en fila */
+  padding: 40px;
+  gap: 30px;
+  border-bottom: 2px solid #ccc;
+  background-color: #e8e8e8;
+}
+
+/* Lado izquierdo - lista */
+.menu-lista {
+  flex: 1;
+}
+
+.menu-lista h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+/* Cada fila del menú: imagen + nombre + precio */
+.menu-item {
+  display: flex;          /* imagen | nombre | precio en fila */
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #bbb;
+}
+
+.menu-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #999;
+}
+
+.item-nombre {
+  flex: 1;               /* el nombre ocupa todo el espacio del medio */
+  font-weight: bold;
+}
+
+.item-precio {
+  font-weight: bold;
+  color: #555;
+}
+
+/* Lado derecho - imagen decorativa */
+.menu-imagen img {
+  width: 250px;
+  height: 200px;
+  object-fit: cover;
+  border: 2px solid #999;
+}
+
+
+/* ============================================
+   CONTACT SECTION
+   Info a la izquierda, formulario a la derecha
+   → flexbox divide en 2 columnas
+============================================ */
+.contact-section {
+  display: flex;          /* 2 columnas en fila */
+  padding: 40px;
+  gap: 40px;
+  background-color: #e8e8e8;
+  border-bottom: 2px solid #ccc;
+}
+
+/* Columna izquierda - info */
+.contact-info {
+  flex: 1;
+}
+
+.contact-info h2 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.contact-info p {
+  color: #555;
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+/* Columna derecha - formulario */
+.contact-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;  /* apila label + input + label + input */
+  gap: 10px;
+}
+
+/* label va arriba de cada input */
+.contact-form label {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.contact-form input {
+  padding: 10px;
+  border: 1px solid #999;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.contact-form button {
+  padding: 12px;
+  background-color: #333;
+  color: white;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.contact-form button:hover {
+  background-color: #555;
+}
+
+
+/* ============================================
+   FOOTER
+   Barra final de la página
+============================================ */
+.footer {
+  background-color: #ccc;
+  text-align: center;     /* centra el texto */
+  padding: 20px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+
+/* ============================================
+   RESPONSIVE - MEDIA QUERIES
+   Cuando la pantalla es pequeña, apilamos
+   las columnas de fila a columna
+============================================ */
+
+/* TABLET - 768px */
+@media (max-width: 768px) {
+
+  /* Navbar: apila en columna */
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 20px;
+  }
+
+  /* Hero: texto arriba, imágenes abajo */
+  .hero {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  /* Hours y location: uno debajo del otro */
+  .info-bar {
+    flex-direction: column;
+  }
+  .hours {
+    border-right: none;
+    border-bottom: 2px solid #ccc;
+  }
+
+  /* Menu: lista arriba, imagen abajo */
+  .menu-section {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  /* Contact: info arriba, form abajo */
+  .contact-section {
+    flex-direction: column;
+    padding: 20px;
+  }
+}
+
+/* MÓVIL - 480px */
+@media (max-width: 480px) {
+
+  /* Imágenes del hero al 100% */
+  .hero-imagenes {
+    flex-direction: column; /* imágenes una debajo de otra */
+  }
+  .hero-imagenes img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Imagen del menu al 100% */
+  .menu-imagen img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Títulos más pequeños */
+  .hero-texto h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Padding reducido en todo */
+  .hours,
+  .location,
+  .menu-section,
+  .contact-section {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- SIN ESTO EL RESPONSIVE NO FUNCIONA -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Restaurante</title>
+  <!-- Así se conecta el CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       NAVBAR
+       clase "navbar" → la estilamos en el CSS
+  =========================================== -->
+  <header class="navbar">
+    <h2 class="logo">LOGO</h2>
+
+    <!-- Los links de navegación -->
+    <nav class="nav-links">
+      <a href="#">HOME</a>
+      <a href="#">MENU</a>
+      <a href="#">CONTACT</a>
+    </nav>
+
+    <!-- Botón de la derecha -->
+    <button class="nav-btn">Reservar</button>
+  </header>
+
+
+  <!-- ==========================================
+       SEARCH BAR
+       barra de búsqueda centrada
+  =========================================== -->
+  <section class="search-section">
+    <input type="text" placeholder="SEARCH...">
+  </section>
+
+
+  <!-- ==========================================
+       HERO / HEADLINE
+       texto a la izquierda, 2 imágenes a la derecha
+       → usamos flexbox para poner ambos lados
+  =========================================== -->
+  <section class="hero">
+
+    <!-- Lado izquierdo: texto -->
+    <div class="hero-texto">
+      <h1>HEADLINE</h1>
+      <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas recusandae tenetur.</p>
+      <p>Lorem ipsum dolor sit amet.</p>
+    </div>
+
+    <!-- Lado derecho: 2 imágenes -->
+    <div class="hero-imagenes">
+      <img src="https://via.placeholder.com/200x150" alt="imagen del plato 1">
+      <img src="https://via.placeholder.com/200x150" alt="imagen del plato 2">
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       HOURS + LOCATION
+       2 columnas: hours a la izq, location a la der
+       → flexbox divide en mitades
+  =========================================== -->
+  <section class="info-bar">
+
+    <!-- Columna izquierda -->
+    <div class="hours">
+      <h3>HOURS</h3>
+      <p>Lunes - Viernes: 9am - 10pm</p>
+      <p>Sábado - Domingo: 11am - 11pm</p>
+    </div>
+
+    <!-- Columna derecha -->
+    <div class="location">
+      <!-- Ícono de pin de ubicación (texto emoji) -->
+      <span class="pin-icon">📍</span>
+      <div>
+        <h3>LOCATION</h3>
+        <p>Calle 123, Ciudad</p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       BOTÓN "VIEW MENU"
+       sección solo con un botón centrado
+  =========================================== -->
+  <section class="view-menu-section">
+    <button class="view-menu-btn">VIEW MENU</button>
+  </section>
+
+
+  <!-- ==========================================
+       MENU
+       lista de items a la izquierda, imagen grande a la derecha
+       → flexbox: lista | imagen
+  =========================================== -->
+  <section class="menu-section">
+
+    <!-- Lado izquierdo: lista de items -->
+    <div class="menu-lista">
+      <h2>MENU</h2>
+
+      <!-- Cada item del menú tiene: imagen pequeña + nombre + precio -->
+      <div class="menu-item">
+        <img src="https://via.placeholder.com/60" alt="plato 1">
+        <span class="item-nombre">MENU ITEM</span>
+        <span class="item-precio">PRICE</span>
+      </div>
+
+      <div class="menu-item">
+        <img src="https://via.placeholder.com/60" alt="plato 2">
+        <span class="item-nombre">MENU ITEM</span>
+        <span class="item-precio">PRICE</span>
+      </div>
+
+    </div>
+
+    <!-- Lado derecho: imagen grande decorativa -->
+    <div class="menu-imagen">
+      <img src="https://via.placeholder.com/250x200" alt="imagen del menú">
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       CONTACT
+       texto a la izquierda, formulario a la derecha
+       → flexbox: info | form
+  =========================================== -->
+  <section class="contact-section">
+
+    <!-- Lado izquierdo: info de contacto -->
+    <div class="contact-info">
+      <h2>CONTACT</h2>
+      <p>Dirección: Calle 123</p>
+      <p>Teléfono: +57 300 000 0000</p>
+      <p>Email: info@mirestaurante.com</p>
+    </div>
+
+    <!-- Lado derecho: formulario -->
+    <div class="contact-form">
+      <!-- label + input van juntos, el for="" debe coincidir con el id="" -->
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="tu@email.com">
+
+      <button type="submit">Enviar</button>
+    </div>
+
+  </section>
+
+
+  <!-- ==========================================
+       FOOTER
+       barra al final de la página
+  =========================================== -->
+  <footer class="footer">
+    <p>© 2025 Mi Restaurante. Todos los derechos reservados.</p>
+  </footer>
+
+
+</body>
+</html>

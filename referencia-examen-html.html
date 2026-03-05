@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📋 Referencia HTML/CSS – Examen</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f1a;
+      --card: #151929;
+      --border: #1f2d50;
+      --accent: #3b82f6;
+      --accent2: #a78bfa;
+      --accent3: #34d399;
+      --accent4: #f59e0b;
+      --accent5: #f87171;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --code-bg: #0a0c14;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+    }
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 32px 0 40px;
+      position: relative;
+    }
+    header::after {
+      content:'';
+      display:block;
+      width:200px; height:2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 16px auto 0;
+    }
+    header h1 { font-size: 2rem; font-weight:800; letter-spacing:-0.5px; }
+    header h1 span { color: var(--accent); }
+    header p { color: var(--muted); font-size:.9rem; margin-top:6px; }
+    .badge {
+      display:inline-block;
+      background: linear-gradient(135deg,#1e3a8a,#312e81);
+      border:1px solid var(--accent);
+      color:var(--accent);
+      font-size:.75rem;
+      padding:4px 12px;
+      border-radius:99px;
+      margin-bottom:12px;
+      font-weight:600;
+      letter-spacing:.5px;
+    }
+
+    /* GRID LAYOUT */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .full-width { grid-column: 1 / -1; }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-header {
+      display:flex; align-items:center; gap:10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      font-weight:600; font-size:.85rem; letter-spacing:.5px; text-transform:uppercase;
+    }
+    .card-header .dot {
+      width:8px; height:8px; border-radius:50%;
+      flex-shrink:0;
+    }
+    .card-body { padding: 18px; }
+
+    /* CODE BLOCKS */
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 8px 0;
+    }
+    .kw  { color: #c792ea; }
+    .tag { color: #80cbc4; }
+    .atr { color: #82aaff; }
+    .val { color: #c3e88d; }
+    .cmt { color: #546e7a; font-style:italic; }
+    .prop{ color: #ffcb6b; }
+    .num { color: #f78c6c; }
+    .sel { color: #89ddff; }
+
+    /* LABELS */
+    .label {
+      display:inline-block;
+      font-size:.72rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase;
+      padding:3px 10px; border-radius:4px; margin-bottom:6px;
+    }
+    .lbl-blue  { background:#1e3a8a22; color:#60a5fa; border:1px solid #1e3a8a; }
+    .lbl-purple{ background:#312e8122; color:#a78bfa; border:1px solid #4c1d95; }
+    .lbl-green { background:#064e3b22; color:#34d399; border:1px solid #064e3b; }
+    .lbl-yellow{ background:#78350f22; color:#fbbf24; border:1px solid #78350f; }
+    .lbl-red   { background:#7f1d1d22; color:#f87171; border:1px solid #7f1d1d; }
+
+    p.note {
+      font-size: .82rem; color: var(--muted);
+      line-height:1.6; margin-top:8px;
+    }
+    p.note strong { color: var(--text); }
+
+    /* BREAKPOINT TABLE */
+    .bp-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    .bp-table th {
+      background: #0a0c14;
+      color: var(--muted);
+      text-transform:uppercase; font-size:.72rem; letter-spacing:.5px;
+      padding:8px 12px; text-align:left;
+      border-bottom:1px solid var(--border);
+    }
+    .bp-table td {
+      padding:9px 12px;
+      border-bottom:1px solid #1a2035;
+    }
+    .bp-table tr:last-child td { border-bottom:none; }
+    .bp-table .mono { font-family:'JetBrains Mono',monospace; color:#80cbc4; font-size:.78rem; }
+    .chip {
+      display:inline-block; padding:2px 8px; border-radius:4px;
+      font-size:.72rem; font-weight:700;
+    }
+
+    /* WIREFRAME DEMO */
+    .wf-demo {
+      background: #0a0c14;
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:16px;
+      margin-top:10px;
+    }
+    .wf-navbar {
+      display:flex; align-items:center; gap:10px;
+      background:#1a2035; padding:8px 12px; border-radius:6px; margin-bottom:10px;
+      border:1px dashed #3b82f644;
+    }
+    .wf-box { background:#1a2035; border:1px dashed #3b82f644; border-radius:4px; }
+    .wf-logo   { width:28px;height:28px; border-radius:4px; background:#3b82f633; flex-shrink:0; }
+    .wf-title  { width:80px;height:12px; border-radius:3px; background:#3b82f655; }
+    .wf-spacer { flex:1; }
+    .wf-input  { width:90px;height:22px; border-radius:3px; background:#0d0f1a; border:1px solid #3b82f644; }
+    .wf-btn    { width:50px;height:22px; border-radius:3px; background:#3b82f633; }
+    .wf-hero   { height:70px; border-radius:6px; margin-bottom:10px; display:flex; align-items:center; justify-content:center; }
+    .wf-hero span { color:#3b82f666; font-size:.75rem; font-family:'JetBrains Mono',monospace; }
+    .wf-grid   { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .wf-card   { height:50px; border-radius:6px; display:flex; align-items:center; justify-content:center; }
+    .wf-card span { color:#3b82f655; font-size:.7rem; }
+
+    /* FLEX/GRID VISUAL */
+    .flex-demo {
+      display:flex; gap:6px; flex-wrap:wrap;
+      background:#0a0c14; padding:10px; border-radius:6px; margin-top:8px;
+    }
+    .flex-item {
+      background:#1e3a8a44; border:1px solid #3b82f644;
+      padding:6px 12px; border-radius:4px;
+      font-family:'JetBrains Mono',monospace; font-size:.75rem; color:#60a5fa;
+    }
+    .section-title {
+      font-size:.75rem; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.5px; margin:12px 0 4px; font-weight:600;
+    }
+    hr.divider {
+      border:none; border-top:1px solid var(--border);
+      margin:14px 0;
+    }
+
+    /* QUICK REF LIST */
+    .ref-list { list-style:none; }
+    .ref-list li {
+      display:flex; align-items:baseline; gap:8px;
+      padding:6px 0; border-bottom:1px solid #1a2035;
+      font-size:.82rem;
+    }
+    .ref-list li:last-child { border-bottom:none; }
+    .ref-list .tag-name {
+      font-family:'JetBrains Mono',monospace;
+      color:#80cbc4; font-size:.78rem; min-width:120px; flex-shrink:0;
+    }
+    .ref-list .desc { color:var(--muted); }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width:6px; height:6px; }
+    ::-webkit-scrollbar-track { background:var(--bg); }
+    ::-webkit-scrollbar-thumb { background:#1f2d50; border-radius:3px; }
+
+    @media(max-width:600px){
+      header h1 { font-size:1.4rem; }
+      .grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">📋 CHEAT SHEET – EXAMEN HTML/CSS</div>
+  <h1>Wireframe & <span>Responsive</span> Web</h1>
+  <p>Referencia rápida basada en tus clases · Multimedia Web</p>
+</header>
+
+<div class="grid">
+
+  <!-- ========== ESTRUCTURA BASE ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#3b82f6"></div>
+      Estructura base HTML
+    </div>
+    <div class="card-body">
+      <span class="label lbl-blue">Boilerplate obligatorio</span>
+      <pre><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="atr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"viewport"</span>
+    <span class="atr">content</span>=<span class="val">"width=device-width,
+             initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Mi Página<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"stylesheet"</span> <span class="atr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+  <span class="cmt">&lt;!-- Contenido aquí --&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      <p class="note">⚠️ <strong>viewport</strong> es CLAVE para responsive. Sin él, el media query no funciona en móvil.</p>
+    </div>
+  </div>
+
+  <!-- ========== TAGS ESENCIALES ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#a78bfa"></div>
+      Tags esenciales
+    </div>
+    <div class="card-body">
+      <ul class="ref-list">
+        <li><span class="tag-name">&lt;h1&gt; – &lt;h6&gt;</span><span class="desc">Títulos (h1=más grande, h6=más pequeño)</span></li>
+        <li><span class="tag-name">&lt;p&gt;</span><span class="desc">Párrafo de texto</span></li>
+        <li><span class="tag-name">&lt;a href=""&gt;</span><span class="desc">Enlace / link con click</span></li>
+        <li><span class="tag-name">&lt;img src="" alt=""&gt;</span><span class="desc">Imagen (alt = texto alternativo)</span></li>
+        <li><span class="tag-name">&lt;div&gt;</span><span class="desc">Contenedor genérico (bloque)</span></li>
+        <li><span class="tag-name">&lt;section&gt;</span><span class="desc">Sección semántica del sitio</span></li>
+        <li><span class="tag-name">&lt;nav&gt;</span><span class="desc">Barra de navegación</span></li>
+        <li><span class="tag-name">&lt;input&gt;</span><span class="desc">Campo de texto del usuario</span></li>
+        <li><span class="tag-name">&lt;button&gt;</span><span class="desc">Botón clickeable</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== LISTAS Y TABLAS ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#34d399"></div>
+      Listas y Tablas
+    </div>
+    <div class="card-body">
+      <span class="label lbl-green">Listas</span>
+      <pre><span class="cmt">&lt;!-- Ordenada (1,2,3...) --&gt;</span>
+<span class="tag">&lt;ol&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Primero<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Segundo<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ol&gt;</span>
+
+<span class="cmt">&lt;!-- Desordenada (viñetas) --&gt;</span>
+<span class="tag">&lt;ul&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li&gt;</span>Item dos<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/ul&gt;</span></pre>
+
+      <span class="label lbl-green">Tabla</span>
+      <pre><span class="tag">&lt;table</span> <span class="atr">border</span>=<span class="val">"2"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;tr&gt;</span> <span class="cmt">&lt;!-- fila --&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Nombre<span class="tag">&lt;/th&gt;</span> <span class="cmt">&lt;!-- encabezado --&gt;</span>
+    <span class="tag">&lt;th&gt;</span>Edad<span class="tag">&lt;/th&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;tr&gt;</span>
+    <span class="tag">&lt;td&gt;</span>Miku<span class="tag">&lt;/td&gt;</span> <span class="cmt">&lt;!-- celda --&gt;</span>
+    <span class="tag">&lt;td&gt;</span>18<span class="tag">&lt;/td&gt;</span>
+  <span class="tag">&lt;/tr&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+      <p class="note"><strong>th</strong> = encabezado (negrita) · <strong>td</strong> = celda normal · <strong>tr</strong> = fila</p>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR DE TU CLASE ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#f59e0b"></div>
+      Navbar – tu código de clase
+    </div>
+    <div class="card-body">
+      <span class="label lbl-yellow">HTML</span>
+      <pre><span class="tag">&lt;section</span> <span class="atr">class</span>=<span class="val">"navbar"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"logo.png"</span> <span class="atr">alt</span>=<span class="val">"logo"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h2&gt;</span>Multimedia Web<span class="tag">&lt;/h2&gt;</span>
+  <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"text"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;button</span> <span class="atr">type</span>=<span class="val">"submit"</span><span class="tag">&gt;</span>Buscar<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/section&gt;</span></pre>
+
+      <span class="label lbl-yellow">CSS</span>
+      <pre><span class="sel">.navbar</span> {
+  <span class="prop">display</span>: <span class="num">flex</span>;
+  <span class="prop">align-items</span>: <span class="num">center</span>;
+  <span class="prop">background-color</span>: <span class="val">#000b2b</span>;
+  <span class="prop">padding</span>: <span class="num">15px 40px</span>;
+}
+<span class="sel">.navbar img</span>  { <span class="prop">width</span>: <span class="num">60px</span>; }
+<span class="sel">.navbar h2</span>   { <span class="prop">color</span>: <span class="val">#F5F5F5</span>; <span class="prop">margin-left</span>:<span class="num">15px</span>; }
+<span class="sel">.navbar input</span> {
+  <span class="prop">margin-left</span>: <span class="num">auto</span>; <span class="cmt">/* empuja a la derecha */</span>
+  <span class="prop">padding</span>: <span class="num">5px</span>;
+}
+<span class="sel">.navbar button</span> {
+  <span class="prop">padding</span>: <span class="num">5px</span>;
+  <span class="prop">margin-left</span>: <span class="num">19px</span>;
+}</pre>
+      <p class="note">💡 <strong>margin-left: auto</strong> en el input es el truco para empujar el buscador al extremo derecho con flexbox.</p>
+
+      <div class="section-title">Vista wireframe</div>
+      <div class="wf-demo">
+        <div class="wf-navbar">
+          <div class="wf-logo"></div>
+          <div class="wf-title"></div>
+          <div class="wf-spacer"></div>
+          <div class="wf-input"></div>
+          <div class="wf-btn"></div>
+        </div>
+        <div style="font-size:.7rem;color:#3b82f666;font-family:'JetBrains Mono',monospace;text-align:center;">← logo | título | spacer | input | botón →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FLEXBOX ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#3b82f6"></div>
+      Flexbox – display: flex
+    </div>
+    <div class="card-body">
+      <pre><span class="sel">.nav</span> {
+  <span class="prop">display</span>: <span class="num">flex</span>;
+  <span class="prop">flex-direction</span>: <span class="num">row</span>;     <span class="cmt">/* fila (default) */</span>
+  <span class="prop">justify-content</span>: <span class="num">space-around</span>; <span class="cmt">/* eje X */</span>
+  <span class="prop">align-items</span>: <span class="num">center</span>;    <span class="cmt">/* eje Y */</span>
+  <span class="prop">flex-wrap</span>: <span class="num">wrap</span>;         <span class="cmt">/* permite bajar */</span>
+}</pre>
+
+      <div class="section-title">justify-content opciones</div>
+      <ul class="ref-list">
+        <li><span class="tag-name">flex-start</span><span class="desc">Todo al inicio (izquierda)</span></li>
+        <li><span class="tag-name">flex-end</span><span class="desc">Todo al final (derecha)</span></li>
+        <li><span class="tag-name">center</span><span class="desc">Centrado</span></li>
+        <li><span class="tag-name">space-between</span><span class="desc">Espacio ENTRE elementos</span></li>
+        <li><span class="tag-name">space-around</span><span class="desc">Espacio ALREDEDOR de cada uno</span></li>
+      </ul>
+
+      <div class="section-title">align-items opciones</div>
+      <ul class="ref-list">
+        <li><span class="tag-name">stretch</span><span class="desc">Estira al alto del contenedor</span></li>
+        <li><span class="tag-name">center</span><span class="desc">Centra verticalmente</span></li>
+        <li><span class="tag-name">flex-start</span><span class="desc">Arriba</span></li>
+        <li><span class="tag-name">flex-end</span><span class="desc">Abajo</span></li>
+      </ul>
+
+      <div class="section-title">Truco clave</div>
+      <pre><span class="cmt">/* Empujar un elemento al extremo derecho */</span>
+<span class="sel">.navbar input</span> { <span class="prop">margin-left</span>: <span class="num">auto</span>; }</pre>
+    </div>
+  </div>
+
+  <!-- ========== MEDIA QUERIES ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#f87171"></div>
+      Media Queries – Responsive
+    </div>
+    <div class="card-body">
+      <span class="label lbl-red">Sintaxis base</span>
+      <pre><span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="num">600px</span>) {
+  <span class="sel">body</span> { <span class="prop">background-color</span>: <span class="val">cadetblue</span>; }
+}
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">768px</span>) {
+  <span class="sel">body</span> { <span class="prop">background-color</span>: <span class="val">purple</span>; }
+}</pre>
+
+      <div class="section-title">Breakpoints de tu clase</div>
+      <table class="bp-table">
+        <tr>
+          <th>Condición</th>
+          <th>Dispositivo</th>
+          <th>Tu color</th>
+        </tr>
+        <tr>
+          <td class="mono">max-width: 600px</td>
+          <td>📱 Móvil</td>
+          <td><span class="chip" style="background:#20b2aa22;color:#20b2aa">cadetblue</span></td>
+        </tr>
+        <tr>
+          <td class="mono">min-width: 600px</td>
+          <td>📱 Móvil grande</td>
+          <td><span class="chip" style="background:#ff000022;color:#f87171">red</span></td>
+        </tr>
+        <tr>
+          <td class="mono">min-width: 768px</td>
+          <td>📟 Tablet</td>
+          <td><span class="chip" style="background:#a05f9222;color:#a78bfa">purple</span></td>
+        </tr>
+        <tr>
+          <td class="mono">min-width: 992px</td>
+          <td>💻 Laptop</td>
+          <td><span class="chip" style="background:#a05f5f22;color:#f87171">rosado</span></td>
+        </tr>
+        <tr>
+          <td class="mono">min-width: 1200px</td>
+          <td>🖥️ Desktop</td>
+          <td><span class="chip" style="background:#a07c5f22;color:#f59e0b">naranja</span></td>
+        </tr>
+      </table>
+
+      <p class="note" style="margin-top:10px;">⚠️ <strong>max-width</strong> = "hasta X px aplica esto" · <strong>min-width</strong> = "desde X px aplica esto"</p>
+    </div>
+  </div>
+
+  <!-- ========== CSS RESET ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#34d399"></div>
+      CSS Reset + Propiedades clave
+    </div>
+    <div class="card-body">
+      <span class="label lbl-green">Reset (siempre al inicio del CSS)</span>
+      <pre><span class="sel">*</span> {
+  <span class="prop">margin</span>: <span class="num">0</span>;
+  <span class="prop">padding</span>: <span class="num">0</span>;
+  <span class="cmt">/* opcional */</span>
+  <span class="prop">box-sizing</span>: <span class="num">border-box</span>;
+}</pre>
+
+      <hr class="divider">
+      <span class="label lbl-green">Propiedades de caja</span>
+      <pre><span class="sel">.nav</span> {
+  <span class="prop">height</span>: <span class="num">60px</span>;
+  <span class="prop">padding</span>: <span class="num">15px 40px</span>; <span class="cmt">/* arriba/abajo izq/der */</span>
+  <span class="prop">box-shadow</span>: <span class="num">10px 10px 30px</span>;
+  <span class="prop">background-color</span>: <span class="val">black</span>;
+  <span class="prop">width</span>: <span class="num">120px</span>;
+}</pre>
+
+      <hr class="divider">
+      <span class="label lbl-green">Selectores CSS</span>
+      <ul class="ref-list">
+        <li><span class="tag-name">.clase</span><span class="desc">Selecciona elementos con esa clase</span></li>
+        <li><span class="tag-name">#id</span><span class="desc">Selecciona UN elemento con ese id</span></li>
+        <li><span class="tag-name">tag</span><span class="desc">Selecciona todos los elementos del tipo</span></li>
+        <li><span class="tag-name">.nav img</span><span class="desc">img DENTRO de .nav (descendiente)</span></li>
+        <li><span class="tag-name">*</span><span class="desc">Todos los elementos</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== WIREFRAME CONCEPTO ========== -->
+  <div class="card">
+    <div class="card-header">
+      <div class="dot" style="background:#a78bfa"></div>
+      Wireframe – Concepto y estructura
+    </div>
+    <div class="card-body">
+      <p class="note" style="margin-bottom:12px;">Un <strong>wireframe</strong> es el esqueleto de una página web. Muestra la estructura sin colores ni imágenes reales, usando cajas y bloques.</p>
+
+      <span class="label lbl-purple">Estructura típica de página</span>
+      <div class="wf-demo">
+        <!-- NAVBAR -->
+        <div class="wf-navbar" style="margin-bottom:8px;">
+          <div class="wf-logo"></div>
+          <div class="wf-title"></div>
+          <div class="wf-spacer"></div>
+          <div class="wf-input"></div>
+          <div class="wf-btn"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#3b82f655;text-align:center;margin-bottom:8px;">&lt;section class="navbar"&gt;</div>
+
+        <!-- HERO -->
+        <div class="wf-hero wf-box" style="margin-bottom:8px;">
+          <span>&lt;div class="hero"&gt; imagen / texto grande</span>
+        </div>
+
+        <!-- CARDS -->
+        <div class="wf-grid" style="margin-bottom:8px;">
+          <div class="wf-card wf-box"><span>&lt;div&gt;</span></div>
+          <div class="wf-card wf-box"><span>&lt;div&gt;</span></div>
+          <div class="wf-card wf-box"><span>&lt;div&gt;</span></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#3b82f655;text-align:center;margin-bottom:8px;">3 columnas con display:flex o grid</div>
+
+        <!-- FOOTER -->
+        <div class="wf-box" style="height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#3b82f655;">&lt;footer&gt;</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <span class="label lbl-purple">Pasos para hacer un wireframe</span>
+      <ul class="ref-list">
+        <li><span class="tag-name" style="min-width:24px">1.</span><span class="desc">Dibuja (papel o digital) la estructura general</span></li>
+        <li><span class="tag-name" style="min-width:24px">2.</span><span class="desc">Define qué secciones necesitas (navbar, hero, cards, footer)</span></li>
+        <li><span class="tag-name" style="min-width:24px">3.</span><span class="desc">Usa &lt;div&gt; o etiquetas semánticas para cada bloque</span></li>
+        <li><span class="tag-name" style="min-width:24px">4.</span><span class="desc">Aplica flexbox para organizar layout</span></li>
+        <li><span class="tag-name" style="min-width:24px">5.</span><span class="desc">Agrega media queries para cada breakpoint</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========== EJEMPLO COMPLETO ========== -->
+  <div class="card full-width">
+    <div class="card-header">
+      <div class="dot" style="background:#f59e0b"></div>
+      Ejemplo completo: Navbar responsive (tu código unificado)
+    </div>
+    <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <span class="label lbl-yellow">index.html</span>
+        <pre><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="atr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"viewport"</span>
+        <span class="atr">content</span>=<span class="val">"width=device-width,
+                 initial-scale=1.0"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;title&gt;</span>Mi Sitio<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"stylesheet"</span>
+        <span class="atr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+  <span class="tag">&lt;section</span> <span class="atr">class</span>=<span class="val">"navbar"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;img</span> <span class="atr">src</span>=<span class="val">"logo.png"</span>
+         <span class="atr">alt</span>=<span class="val">"logo"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h2&gt;</span>Multimedia Web<span class="tag">&lt;/h2&gt;</span>
+    <span class="tag">&lt;input</span> <span class="atr">type</span>=<span class="val">"text"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;button&gt;</span>Buscar<span class="tag">&lt;/button&gt;</span>
+  <span class="tag">&lt;/section&gt;</span>
+
+  <span class="tag">&lt;div</span> <span class="atr">class</span>=<span class="val">"contenido"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;h1&gt;</span>Título principal<span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;p&gt;</span>Texto del sitio...<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      </div>
+      <div>
+        <span class="label lbl-yellow">style.css</span>
+        <pre><span class="cmt">/* 1. Reset */</span>
+<span class="sel">*</span> { <span class="prop">margin</span>:<span class="num">0</span>; <span class="prop">padding</span>:<span class="num">0</span>; }
+
+<span class="cmt">/* 2. Navbar con Flexbox */</span>
+<span class="sel">.navbar</span> {
+  <span class="prop">display</span>: <span class="num">flex</span>;
+  <span class="prop">align-items</span>: <span class="num">center</span>;
+  <span class="prop">background-color</span>: <span class="val">#000b2b</span>;
+  <span class="prop">padding</span>: <span class="num">15px 40px</span>;
+}
+<span class="sel">.navbar img</span> { <span class="prop">width</span>: <span class="num">60px</span>; }
+<span class="sel">.navbar h2</span>  {
+  <span class="prop">color</span>: <span class="val">#F5F5F5</span>;
+  <span class="prop">margin-left</span>: <span class="num">15px</span>;
+}
+<span class="sel">.navbar input</span> {
+  <span class="prop">margin-left</span>: <span class="num">auto</span>; <span class="cmt">/* clave! */</span>
+  <span class="prop">padding</span>: <span class="num">5px</span>;
+}
+<span class="sel">.navbar button</span> {
+  <span class="prop">padding</span>: <span class="num">5px</span>;
+  <span class="prop">margin-left</span>: <span class="num">19px</span>;
+}
+
+<span class="cmt">/* 3. Media Queries */</span>
+<span class="kw">@media</span> (<span class="prop">max-width</span>: <span class="num">600px</span>) {
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="val">cadetblue</span>; }
+  <span class="sel">.navbar</span> { <span class="prop">flex-direction</span>: <span class="num">column</span>; }
+}
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">768px</span>) {
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="val">purple</span>; }
+}
+<span class="kw">@media</span> (<span class="prop">min-width</span>: <span class="num">1200px</span>) {
+  <span class="sel">body</span> { <span class="prop">background</span>: <span class="val">orange</span>; }
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ERRORES COMUNES ========== -->
+  <div class="card full-width">
+    <div class="card-header">
+      <div class="dot" style="background:#f87171"></div>
+      ⚠️ Errores comunes en examen
+    </div>
+    <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;">
+      <div>
+        <span class="label lbl-red">Error 1 – Sin viewport</span>
+        <pre><span class="cmt">❌ El responsive no funciona sin:</span>
+<span class="tag">&lt;meta</span> <span class="atr">name</span>=<span class="val">"viewport"</span>
+  <span class="atr">content</span>=<span class="val">"width=device-width,
+           initial-scale=1.0"</span><span class="tag">&gt;</span></pre>
+      </div>
+      <div>
+        <span class="label lbl-red">Error 2 – class vs id</span>
+        <pre><span class="cmt">❌ Confundir selector</span>
+<span class="sel">.navbar</span> { } <span class="cmt">← class="navbar"</span>
+<span class="sel">#navbar</span> { } <span class="cmt">← id="navbar"</span>
+
+<span class="cmt">✅ En HTML:</span>
+<span class="tag">&lt;section</span> <span class="atr">class</span>=<span class="val">"navbar"</span><span class="tag">&gt;</span></pre>
+      </div>
+      <div>
+        <span class="label lbl-red">Error 3 – CSS sin enlazar</span>
+        <pre><span class="cmt">✅ En el &lt;head&gt;:</span>
+<span class="tag">&lt;link</span> <span class="atr">rel</span>=<span class="val">"stylesheet"</span>
+      <span class="atr">href</span>=<span class="val">"style.css"</span><span class="tag">&gt;</span>
+
+<span class="cmt">❌ Sin esto el CSS no aplica</span></pre>
+      </div>
+      <div>
+        <span class="label lbl-red">Error 4 – Tag sin cerrar</span>
+        <pre><span class="cmt">❌ Mal:</span>
+<span class="tag">&lt;div&gt;</span>
+  <span class="tag">&lt;p&gt;</span>texto
+
+<span class="cmt">✅ Bien:</span>
+<span class="tag">&lt;div&gt;</span>
+  <span class="tag">&lt;p&gt;</span>texto<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="text-align:center;margin-top:40px;color:#1f2d50;font-family:'JetBrains Mono',monospace;font-size:.75rem;">
+  Multimedia Web · Cheat Sheet · Examen HTML/CSS
+</div>
+
+</body>
+</html>
